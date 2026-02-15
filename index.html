@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Food Shop</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+}
+
+button {
+    background: #ff5500;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍔 Burger - 2500 FCFA</h1>
+
+<div class="card">
+    <input id="nom" placeholder="Votre nom"><br><br>
+    <input id="tel" placeholder="Téléphone"><br><br>
+    <input id="adresse" placeholder="Adresse"><br><br>
+
+    <select id="paiement">
+        <option>Wave</option>
+        <option>Orange Money</option>
+        <option>Paiement à la livraison</option>
+    </select><br><br>
+
+    <button onclick="commander()">Commander</button>
+</div>
+
+<script>
+function commander() {
+    const commande = {
+        produit: "Burger",
+        prix: 2500,
+        nom: document.getElementById("nom").value,
+        tel: document.getElementById("tel").value,
+        adresse: document.getElementById("adresse").value,
+        paiement: document.getElementById("paiement").value
+    };
+
+    fetch("http://localhost:3000/commande", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(commande)
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("✅ Commande envoyée !");
+    });
+}
+</script>
+
+</body>
+</html>
